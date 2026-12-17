@@ -4,17 +4,17 @@
 
 ![Piston Bounce Fix](assets/icon.png)
 
-一个用于 Minecraft 26.3 的服务端 Fabric 模组，修复活塞无法将站在史莱姆方块上的玩家弹起的原版 Bug。
+一个用于 Minecraft 26.3 及更高版本的服务端 Fabric 模组，修复活塞无法将站在史莱姆方块上的玩家弹起的原版 Bug。
 
 ## 修复内容
 
-在 Minecraft 26.3 中，玩家站在被活塞推动的史莱姆方块上时不会被弹起，玩家会留在方块上而不是被弹飞。
+在 Minecraft 26.3 及更高版本中，玩家站在被活塞推动的史莱姆方块上时不会被弹起，玩家会留在方块上而不是被弹飞。
 
 该 Bug 只在多人服务器上出现，并且网络延迟越高越容易触发。单人游戏不受影响。
 
 ## 运行要求
 
-- Minecraft 26.3
+- Minecraft 26.3 或更高版本
 - Fabric Loader 0.19.5 或更高版本
 - Fabric API
 

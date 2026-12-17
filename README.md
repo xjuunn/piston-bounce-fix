@@ -4,17 +4,17 @@
 
 ![Piston Bounce Fix](assets/icon.png)
 
-A server-side Fabric mod for Minecraft 26.3 that fixes the vanilla bug where a piston fails to launch players standing on a slime block.
+A server-side Fabric mod for Minecraft 26.3 and later that fixes the vanilla bug where a piston fails to launch players standing on a slime block.
 
 ## What it fixes
 
-On Minecraft 26.3, a player standing on a slime block that is pushed by a piston is not launched. The player stays on the block instead of bouncing.
+On Minecraft 26.3 and later, a player standing on a slime block that is pushed by a piston is not launched. The player stays on the block instead of bouncing.
 
 The bug only occurs on multiplayer servers, and it triggers more often on connections with higher latency. Singleplayer is not affected.
 
 ## Requirements
 
-- Minecraft 26.3
+- Minecraft 26.3 or newer
 - Fabric Loader 0.19.5 or newer
 - Fabric API
 
