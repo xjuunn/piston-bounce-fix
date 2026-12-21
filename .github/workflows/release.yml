@@ -1,26 +1,38 @@
-# Publish a GitHub release automatically when a tag is pushed.
+# Publish a GitHub release automatically when a version tag is pushed.
 #
-# Tag with the version you want to ship, for example:
-#   git tag 1.0.0 && git push origin 1.0.0
+# Tag with the mod version you want to ship, for example:
+#   git tag v1.0.1 && git push origin v1.0.1
 #
-# The tag name becomes the mod version, so the jar is built and named after it.
+# A release tag builds every supported game-version branch and attaches all
+# jars to the same release, e.g. v1.0.1 contains both the 26.3 and 26.4 jars.
 
 name: release
 
 on:
   push:
     tags:
-      - '*'
+      - 'v*'
 
 permissions:
   contents: write
 
 jobs:
-  release:
+  build:
+    if: ${{ !contains(github.ref_name, '-') }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - branch: master
+            minecraft: '26.4'
+          - branch: '26.3'
+            minecraft: '26.3'
     steps:
-      - name: checkout repository
+      - name: checkout ${{ matrix.branch }}
         uses: actions/checkout@v6
+        with:
+          ref: ${{ matrix.branch }}
       - name: validate gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
       - name: setup jdk
@@ -32,8 +44,28 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build -Pversion="${GITHUB_REF_NAME#v}"
+      - name: collect artifact
+        run: |
+          mkdir -p dist
+          cp build/libs/*.jar "dist/piston-bounce-fix-fabric-${GITHUB_REF_NAME#v}-mc${{ matrix.minecraft }}.jar"
+      - name: upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: jar-mc${{ matrix.minecraft }}
+          path: dist/*.jar
+
+  release:
+    needs: build
+    if: ${{ !contains(github.ref_name, '-') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
       - name: create release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: build/libs/*.jar
+          files: dist/*.jar
