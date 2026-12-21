@@ -6,7 +6,7 @@
 	"description": "Server-side fix for the Minecraft 26.3 bug where a piston cannot launch players standing on a slime block.",
 	"license": "CC0-1.0",
 	"icon": "assets/piston-bounce-fix/icon.png",
-	"environment": "server",
+	"environment": "*",
 	"entrypoints": {
 		"main": [
 			"com.junhsiun.PistonBounceFix"
